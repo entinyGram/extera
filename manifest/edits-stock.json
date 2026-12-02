@@ -2,8 +2,8 @@
   "edits": [
     {
       "path": "worktree/TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java",
-      "before": "    public static final int communityPendingRequestsUpdate = totalEvents++;\n    public static final int communitySwitchedCollapsed = totalEvents++;\n    public static final int feedNeedReload = totalEvents++;\n\n    public static boolean alreadyLogged;\n\n",
-      "after": "    public static final int communityPendingRequestsUpdate = totalEvents++;\n    public static final int communitySwitchedCollapsed = totalEvents++;\n    public static final int feedNeedReload = totalEvents++;\n    public static final int pluginIsNotResponding = totalEvents++;\n    public static final int pluginMenuItemsUpdated = totalEvents++;\n    public static final int pluginsUpdated = totalEvents++;\n    public static final int pluginSettingsRegistered = totalEvents++;\n    public static final int pluginSettingsUnregistered = totalEvents++;\n\n    public static boolean alreadyLogged;\n\n"
+      "before": "    public static final int feedNeedReload = totalEvents++;\n\n    public static boolean alreadyLogged;\n\n",
+      "after": "    public static final int feedNeedReload = totalEvents++;\n    public static final int pluginIsNotResponding = totalEvents++;\n    public static final int pluginMenuItemsUpdated = totalEvents++;\n    public static final int pluginsUpdated = totalEvents++;\n    public static final int pluginSettingsRegistered = totalEvents++;\n    public static final int pluginSettingsUnregistered = totalEvents++;\n\n    public static boolean alreadyLogged;\n\n"
     },
     {
       "path": "worktree/TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
@@ -128,6 +128,11 @@
       "path": "worktree/TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
       "before": "    public static UItem asShadow(CharSequence text) {\n",
       "after": "    public UItem setTransparent(boolean value) {\n        this.transparent = value;\n        return this;\n    }\n\n    public static UItem asShadow(CharSequence text) {\n"
+    },
+    {
+      "path": "worktree/TMessagesProj/src/main/java/org/telegram/ui/Components/UItem.java",
+      "before": "                factories.put(factory.viewType, factory);\n            }\n        };\n",
+      "after": "                factories.put(factory.viewType, factory);\n            }\n        };\n\n        public static void refresh(UItemFactory factory) {\n            if (factoryInstances == null) factoryInstances = new HashMap<>();\n            if (factories == null) factories = new LongSparseArray<>();\n            final Class factoryClass = factory.getClass();\n            if (factoryInstances.get(factoryClass) == factory) {\n                return;\n            }\n            factoryInstances.put(factoryClass, factory);\n            for (int i = 0; i < factories.size(); i++) {\n                UItemFactory<?> registered = factories.valueAt(i);\n                if (registered != null && registered.getClass() == factoryClass) {\n                    factories.setValueAt(i, factory);\n                }\n            }\n            factories.put(factory.viewType, factory);\n        }\n\n        public static void unregister(Class<?> factoryClass) {\n            if (factoryClass == null) {\n                return;\n            }\n            if (factoryInstances != null) {\n                factoryInstances.remove(factoryClass);\n            }\n            if (factories != null) {\n                for (int i = factories.size() - 1; i >= 0; i--) {\n                    UItemFactory<?> registered = factories.valueAt(i);\n                    if (registered == null || registered.getClass() == factoryClass) {\n                        factories.removeAt(i);\n                    }\n                }\n            }\n        }\n"
     }
   ]
 }

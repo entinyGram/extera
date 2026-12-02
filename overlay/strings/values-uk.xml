@@ -167,6 +167,12 @@
     <string name="PluginsSafeMode">Безпечний режим</string>
     <string name="PluginsSafeModeSummary">У безпечному режимі плагіни не завантажуються. Увімкнюйте, якщо плагін ламає застосунок.</string>
     <string name="PluginsShare">Поділитися</string>
+    <string name="PluginsInstalledOpenSettings">Налаштування</string>
+    <string name="PluginsSortByName">За назвою</string>
+    <string name="PluginsSortByInstallDate">За датою встановлення</string>
+    <string name="PluginsSortBySize">За розміром</string>
+    <string name="PluginsSortByAuthor">За автором</string>
+    <string name="PluginsSortByStatus">За статусом</string>
     <string name="PluginsTrusted">Довірені плагіни</string>
     <string name="PluginsUnconsentedAction">Перевірити</string>
     <string name="PluginsUnconsentedMore">%1$s і ще %2$d</string>
@@ -189,4 +195,5 @@
     <string name="InuPythonPlugins">Плагіни Python</string>
     <string name="InuPythonPluginsInfo">Запускайте плагіни Python, Elyx та DEX окремо від плагінів JavaScript.</string>
     <string name="InuPythonPluginsDevInfo">Запускає локальний сервер для розробки плагінів. Перезапустіть застосунок після зміни.</string>
+    <string name="InuPluginEngineSettings">Налаштування рушія Extera</string>
 </resources>
