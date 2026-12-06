@@ -22,8 +22,8 @@
     },
     {
       "path": "worktree/TMessagesProj_App/build.gradle",
-      "before": "        include '**/liblsplant.so'\n    }\n    into inuTestJniLibsDir\n}\n",
-      "after": "        include '**/liblsplant.so'\n    }\n    into inuTestJniLibsDir\n}\n\napply from: '../../extera-plugins/engine/engine.gradle'\n"
+      "before": "androidComponents {\n    onVariants(selector().withBuildType('debug')) { variant ->\n        variant.packaging.jniLibs.keepDebugSymbols.add('**/libinu_native.so')\n    }\n}\n",
+      "after": "androidComponents {\n    onVariants(selector().withBuildType('debug')) { variant ->\n        variant.packaging.jniLibs.keepDebugSymbols.add('**/libinu_native.so')\n    }\n}\n\napply from: '../../extera-plugins/engine/engine.gradle'\n"
     }
   ]
 }

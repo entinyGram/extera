@@ -100,8 +100,8 @@
     },
     {
       "path": "src/fork/ui/settings/PluginsActivity.kt",
-      "before": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                (view as? NotificationsCheckCell)?.isChecked = PluginManager.toggleEngine()\n                listView.adapter.update(true)\n            }",
-      "after": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                (view as? org.telegram.ui.Cells.TextCheckCell)?.isChecked = PluginManager.toggleEngine()\n                listView.adapter.update(true)\n            }\n            EXTERA_ENGINE_TOGGLE -> {\n                val enabled = !desu.inugram.helpers.plugins.PythonEngineBridge.isEngineEnabled()\n                desu.inugram.helpers.plugins.PythonEngineBridge.setEngineEnabled(enabled)\n                (view as? org.telegram.ui.Cells.TextCheckCell)?.isChecked = enabled\n                listView.adapter.update(true)\n            }"
+      "before": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                view.updateSettingsCheck(PluginManager.toggleEngine())\n                listView.adapter.update(true)\n            }",
+      "after": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                view.updateSettingsCheck(PluginManager.toggleEngine())\n                listView.adapter.update(true)\n            }\n            EXTERA_ENGINE_TOGGLE -> {\n                val enabled = !desu.inugram.helpers.plugins.PythonEngineBridge.isEngineEnabled()\n                desu.inugram.helpers.plugins.PythonEngineBridge.setEngineEnabled(enabled)\n                view.updateSettingsCheck(enabled)\n                listView.adapter.update(true)\n            }"
     },
     {
       "path": "src/fork/ui/settings/PluginsActivity.kt",
@@ -210,13 +210,13 @@
     },
     {
       "path": "src/fork/helpers/update/UpdateHelper.kt",
-      "before": "        Regex(\"^entinygram(?:-beta)?-plugins-arm64-(.+)-(\\\\d+)\\\\.apk$\")",
-      "after": "        Regex(\"^entinygram-private-arm64-(.+)-(\\\\d+)\\\\.apk$\")"
+      "before": "        true to Regex(\"^entinygram(?:-beta)?-plugins-(arm64|armeabi-v7a)-(.+)-(\\\\d+)\\\\.apk$\"),",
+      "after": "        true to Regex(\"^entinygram-private-(arm64)-(.+)-(\\\\d+)\\\\.apk$\"),"
     },
     {
       "path": "src/fork/helpers/update/UpdateHelper.kt",
-      "before": "        MessagesController.getInstance(account).userNameResolver.resolve(USERNAME) { peerId ->",
-      "after": "        desu.inugram.helpers.update.PrivateUpdateSource.resolve(account) { peerId ->"
+      "before": "        inflightSince = now\n        MessagesController.getInstance(account).userNameResolver.resolve(USERNAME) { peerId ->",
+      "after": "        inflightSince = now\n        desu.inugram.helpers.update.PrivateUpdateSource.resolve(account) { peerId ->"
     },
     {
       "path": "src/fork/helpers/update/UpdateHelper.kt",
@@ -237,6 +237,11 @@
       "path": "src/fork/helpers/update/UpdateHelper.kt",
       "before": "        val text = targetMsg.message ?: return\n        val isBeta = text.contains(\"#prerelease\")",
       "after": "        if (desu.inugram.helpers.update.PrivateUpdateSource.ACTIVE) {\n            check(null)\n            return\n        }\n        val text = targetMsg.message ?: return\n        val isBeta = text.contains(\"#prerelease\")"
+    },
+    {
+      "path": "src/fork/helpers/update/UpdateHelper.kt",
+      "before": "        val mc = MessagesController.getInstance(account)\n        mc.userNameResolver.resolve(USERNAME) { peerId ->",
+      "after": "        val mc = MessagesController.getInstance(account)\n        desu.inugram.helpers.update.PrivateUpdateSource.resolve(account) { peerId ->"
     }
   ]
 }

@@ -591,13 +591,17 @@ export function uninstall(repo: string, bundle = BUNDLE, check = false, upstream
   return changes;
 }
 
-function linkForkResources(repo: string) {
-  const bun = Bun.which("bun");
-  if (!bun || !fs.existsSync(path.join(repo, "assets", "scripts", "lib.ts")) || !fs.existsSync(path.join(repo, "worktree"))) return;
-  const code = "import { linkForkSource } from './assets/scripts/lib.ts'; await linkForkSource(Bun.env.ENTINY_LINK_TARGET, false)";
-  const result = spawnSync(bun, ["-e", code], { cwd: repo, stdio: "inherit",
-    env: { ...process.env, ENTINY_LINK_TARGET: path.join(repo, "worktree") } });
-  if (result.status) throw new InstallError("linking fork resources failed");
+function linkForkResources(root: string, added: string[]) {
+  const res = path.join(root, "src", "res");
+  const main = path.join(root, "worktree", "TMessagesProj", "src", "main", "res");
+  if (!fs.existsSync(main)) return;
+  for (const file of added) {
+    if (!inside(file, res)) continue;
+    const link = path.join(main, path.relative(res, file));
+    if (fs.lstatSync(link, { throwIfNoEntry: false })) continue;
+    fs.mkdirSync(path.dirname(link), { recursive: true });
+    fs.symlinkSync(path.relative(path.dirname(link), file), link, "file");
+  }
 }
 
 function sources(manifest: Manifest, upstream: string | undefined, runtimeUpstream: string | undefined, cache: string) {
@@ -626,7 +630,7 @@ export function run(repo: string, upstream?: string, runtimeUpstream?: string, c
     else {
       const backup = applyPlan(plan);
       console.log(`applied: ${plan.changes.length} file(s)` + (backup ? `; backups: ${backup}` : " (no changes)"));
-      linkForkResources(path.resolve(repo));
+      linkForkResources(plan.root, plan.changes.filter(c => c.before === null).map(c => c.path));
     }
     return plan;
   });
