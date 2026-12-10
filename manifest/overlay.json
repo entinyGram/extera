@@ -29,6 +29,10 @@
       "target": "extera-plugins/engine/build_runtime.py"
     },
     {
+      "source": "overlay/engine/python/elyxcore/_plugin_engine.py",
+      "target": "extera-plugins/engine/python/elyxcore/_plugin_engine.py"
+    },
+    {
       "source": "overlay/src/fork-app/ui/settings/PythonPluginPermissionsActivity.kt",
       "target": "src/fork-app/ui/settings/PythonPluginPermissionsActivity.kt"
     },

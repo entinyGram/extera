@@ -100,8 +100,8 @@
     },
     {
       "path": "src/fork/ui/settings/PluginsActivity.kt",
-      "before": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                view.updateSettingsCheck(PluginManager.toggleEngine())\n                listView.adapter.update(true)\n            }",
-      "after": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                view.updateSettingsCheck(PluginManager.toggleEngine())\n                listView.adapter.update(true)\n            }\n            EXTERA_ENGINE_TOGGLE -> {\n                val enabled = !desu.inugram.helpers.plugins.PythonEngineBridge.isEngineEnabled()\n                desu.inugram.helpers.plugins.PythonEngineBridge.setEngineEnabled(enabled)\n                view.updateSettingsCheck(enabled)\n                listView.adapter.update(true)\n            }"
+      "before": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                if (!PluginManager.isSupported) {\n                    BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.InuPluginsErrorAndroidVersion)).show()\n                    return\n                }\n                view.updateSettingsCheck(PluginManager.toggleEngine())\n                listView.adapter.update(true)\n            }",
+      "after": "            ENGINE_TOGGLE -> {\n                // the switch has to animate before the rebind below sets it non-animated: an\n                // already-checked Switch ignores the second setChecked, so the animation survives\n                if (!PluginManager.isSupported) {\n                    BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.InuPluginsErrorAndroidVersion)).show()\n                    return\n                }\n                view.updateSettingsCheck(PluginManager.toggleEngine())\n                listView.adapter.update(true)\n            }\n            EXTERA_ENGINE_TOGGLE -> {\n                val enabled = !desu.inugram.helpers.plugins.PythonEngineBridge.isEngineEnabled()\n                desu.inugram.helpers.plugins.PythonEngineBridge.setEngineEnabled(enabled)\n                view.updateSettingsCheck(enabled)\n                listView.adapter.update(true)\n            }"
     },
     {
       "path": "src/fork/ui/settings/PluginsActivity.kt",
@@ -165,8 +165,8 @@
     },
     {
       "path": "src/fork/helpers/dialogs/DrawerHelper.kt",
-      "before": "    fun addDialogsActivityOptions(instance: DialogsActivity, io: ItemOptions, show: Runnable) {\n",
-      "after": "    fun addDialogsActivityOptions(instance: DialogsActivity, io: ItemOptions, show: Runnable) {\n        desu.inugram.helpers.plugins.PythonEngineBridge.addGlobalMenu(instance, io)\n"
+      "before": "        val walletAvailable = DialogsMenuConfig.Item.WALLET in stockItems\n",
+      "after": "        desu.inugram.helpers.plugins.PythonEngineBridge.addGlobalMenu(instance, io)\n        val walletAvailable = DialogsMenuConfig.Item.WALLET in stockItems\n"
     },
     {
       "path": "src/fork/ui/settings/PluginsActivity.kt",
